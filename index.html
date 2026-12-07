@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gerenciador de Compras - Casa de Praia</title>
+    <title>Lista de Compras</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome Icons -->
@@ -49,7 +49,7 @@
             background-color: #ffffff !important;
             box-shadow: 0 0 0 2px #0284c7;
         }
-        /* Custom Scrollbar for better UI */
+        /* Custom Scrollbar */
         ::-webkit-scrollbar {
             width: 6px;
             height: 6px;
@@ -74,16 +74,16 @@
             <div class="flex flex-col md:flex-row justify-between items-center gap-4">
                 <div>
                     <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight flex items-center gap-3">
-                        <i class="fa-solid font-sharp fa-cart-shopping text-sand-200"></i>
+                        <i class="fa-solid fa-cart-shopping text-sand-200"></i>
                         Lista de Compras
                     </h1>
                     <p class="mt-2 text-ocean-100 text-sm sm:text-base">
-                        Planejamento inteligente, recálculo dinâmico e gestão em tempo real para grupos ou dia a dia.
+                        Planejamento inteligente por sessão, recálculo dinâmico e gestão em tempo real.
                     </p>
                 </div>
                 <!-- Action Header Buttons -->
                 <div class="flex flex-wrap gap-2 sm:gap-3 w-full md:w-auto">
-                    <button id="saveHistoryBtn" class="flex-1 md:flex-none bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2.5 rounded-xl font-medium shadow-md transition flex items-center justify-center gap-2 text-sm" title="Salva esta lista no histórico de viagens">
+                    <button id="saveHistoryBtn" class="flex-1 md:flex-none bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2.5 rounded-xl font-medium shadow-md transition flex items-center justify-center gap-2 text-sm" title="Salva esta lista no histórico">
                         <i class="fa-solid fa-box-archive text-lg"></i> Finalizar & Salvar
                     </button>
                     <button id="openHistoryModalBtn" class="flex-1 md:flex-none bg-slate-800 hover:bg-slate-900 text-white px-4 py-2.5 rounded-xl font-medium shadow-md transition flex items-center justify-center gap-2 text-sm">
@@ -106,7 +106,7 @@
         <section class="bg-white rounded-2xl shadow-xl border border-slate-100 p-5 sm:p-6 mb-8">
             <div class="flex items-center gap-2 text-ocean-700 font-bold text-lg mb-4">
                 <i class="fa-solid fa-sliders"></i>
-                <h2>Parâmetros da Viagem</h2>
+                <h2>Parâmetros da Viagem / Compra</h2>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-6">
@@ -193,7 +193,7 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
             <div class="bg-white p-4 rounded-xl shadow border border-slate-100 flex items-center justify-between">
                 <div>
-                    <p class="text-xs font-medium text-slate-500">Total de Itens</p>
+                    <p class="text-xs font-medium text-slate-500">Total de Itens Exibidos</p>
                     <p id="totalItemsCount" class="text-2xl font-bold text-slate-800">0</p>
                 </div>
                 <div class="p-3 bg-ocean-50 text-ocean-600 rounded-lg">
@@ -202,7 +202,7 @@
             </div>
             <div class="bg-white p-4 rounded-xl shadow border border-slate-100 flex items-center justify-between">
                 <div>
-                    <p class="text-xs font-medium text-slate-500">Itens Comprados</p>
+                    <p class="text-xs font-medium text-slate-500">Itens Comprados (OK)</p>
                     <p id="completedItemsCount" class="text-2xl font-bold text-emerald-600">0</p>
                 </div>
                 <div class="p-3 bg-emerald-50 text-emerald-600 rounded-lg">
@@ -227,7 +227,7 @@
             </h3>
             <form id="addItemForm" class="grid grid-cols-1 sm:grid-cols-12 gap-3">
                 <div class="sm:col-span-6">
-                    <input type="text" id="newItemName" placeholder="Nome do Produto (ex: Heineken, Detergente, Salmão)" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500">
+                    <input type="text" id="newItemName" placeholder="Nome do Produto (ex: Heineken, Salmão, Nutella)" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500">
                 </div>
                 <div class="sm:col-span-4">
                     <input type="text" id="newItemQty" placeholder="Qtd recomendada (ex: 5 kg, 2 fardos)" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500">
@@ -238,15 +238,12 @@
                     </button>
                 </div>
             </form>
-            <p class="text-[11px] text-slate-400 mt-2"><i class="fa-solid fa-wand-magic-sparkles text-amber-500"></i> A categoria será identificada automaticamente pelo nome do produto.</p>
+            <p class="text-[11px] text-slate-400 mt-2"><i class="fa-solid fa-wand-magic-sparkles text-amber-500"></i> A categoria/sessão será identificada automaticamente pelo nome do produto.</p>
         </section>
 
         <!-- Filters & Category Navigation -->
         <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div class="flex items-center gap-2 overflow-x-auto pb-2 max-w-full" id="categoryFilterContainer">
-                <button data-cat="all" class="cat-filter-btn active bg-ocean-700 text-white text-xs font-semibold px-3 py-1.5 rounded-full whitespace-nowrap shadow-sm">
-                    Todas
-                </button>
                 <!-- JS populates categories here -->
             </div>
             <!-- Search Box -->
@@ -271,7 +268,7 @@
                             </th>
                             <th class="p-4 hidden md:table-cell cursor-pointer hover:bg-slate-200/60 transition" onclick="toggleSort('category')">
                                 <div class="flex items-center gap-1.5">
-                                    <span>Categoria</span>
+                                    <span>Sessão / Categoria</span>
                                     <span id="sort-icon-category" class="text-ocean-600 text-xs"><i class="fa-solid fa-arrows-up-down opacity-40"></i></span>
                                 </div>
                             </th>
@@ -281,7 +278,7 @@
                         </tr>
                     </thead>
                     <tbody id="shoppingTableBody" class="divide-y divide-slate-100 text-sm">
-                        <!-- Rows dynamically generated by JavaScript -->
+                        <!-- Dynamic Rows -->
                     </tbody>
                 </table>
             </div>
@@ -291,7 +288,6 @@
     <!-- Modal do Histórico de Compras -->
     <div id="historyModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 z-50 opacity-0 pointer-events-none transition-opacity duration-300">
         <div class="bg-white rounded-2xl shadow-2xl max-w-3xl w-full max-h-[85vh] flex flex-col overflow-hidden">
-            <!-- Modal Header -->
             <div class="bg-slate-900 text-white p-5 flex justify-between items-center">
                 <div class="flex items-center gap-3">
                     <i class="fa-solid fa-clock-rotate-left text-amber-400 text-xl"></i>
@@ -301,11 +297,9 @@
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
-            <!-- Modal Content -->
             <div id="historyModalContent" class="p-6 overflow-y-auto space-y-4 flex-1">
-                <!-- Históricos renderizados dinamicamente -->
+                <!-- Rendered Dynamically -->
             </div>
-            <!-- Modal Footer -->
             <div class="bg-slate-50 p-4 border-t border-slate-200 flex justify-between items-center text-xs text-slate-500">
                 <span>Os dados ficam salvos localmente no seu navegador.</span>
                 <button id="clearHistoryBtn" class="text-rose-600 hover:text-rose-800 font-semibold flex items-center gap-1">
@@ -315,157 +309,189 @@
         </div>
     </div>
 
-    <!-- Modal Notification / Toast -->
+    <!-- Toast Notification -->
     <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 text-white px-5 py-3 rounded-xl shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300 flex items-center gap-3 z-50">
         <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400"></i>
         <span id="toastMessage" class="text-sm">Notificação</span>
     </div>
 
-    <!-- JavaScript Logic -->
+    <!-- Script Principal -->
     <script>
-        // Default Base Database (Calibrated for 13 people / 18 days)
+        // Database Mestra Completa por Sessões/Categorias
         const baseItems = [
-            // Mercearia & Básicos
-            { id: 1, name: "Arroz", category: "Mercearia & Básicos", baseQtyPerPersonDay: 0.05, unit: "kg", isSpecial: false },
-            { id: 2, name: "Feijão Preto / Carioca", category: "Mercearia & Básicos", baseQtyPerPersonDay: 0.025, unit: "kg", isSpecial: false },
-            { id: 3, name: "Óleo de Soja", category: "Mercearia & Básicos", baseQtyPerPersonDay: 0.025, unit: "garrafas (900ml)", isSpecial: false },
-            { id: 4, name: "Azeite de Oliva", category: "Mercearia & Básicos", baseQtyPerPersonDay: 0.012, unit: "garrafas (500ml)", isSpecial: false },
-            { id: 5, name: "Sal Refinado", category: "Mercearia & Básicos", baseQtyPerPersonDay: 0.008, unit: "kg", isSpecial: false },
-            { id: 6, name: "Açúcar", category: "Mercearia & Básicos", baseQtyPerPersonDay: 0.02, unit: "kg", isSpecial: false },
-            { id: 7, name: "Café em Pó", category: "Mercearia & Básicos", baseQtyPerPersonDay: 0.015, unit: "kg", isSpecial: false },
-            { id: 8, name: "Macarrão Variado", category: "Mercearia & Básicos", baseQtyPerPersonDay: 0.035, unit: "kg", isSpecial: false },
-            { id: 9, name: "Molho de Tomate", category: "Mercearia & Básicos", baseQtyPerPersonDay: 0.08, unit: "sachês", isSpecial: false },
-            { id: 10, name: "Farofa Pronta", category: "Mercearia & Básicos", baseQtyPerPersonDay: 0.025, unit: "pacotes (500g)", isSpecial: false },
-            { id: 11, name: "Milho / Ervilha em Lata", category: "Mercearia & Básicos", baseQtyPerPersonDay: 0.08, unit: "latas", isSpecial: false },
-            { id: 12, name: "Atum / Sardinha em Lata", category: "Mercearia & Básicos", baseQtyPerPersonDay: 0.05, unit: "latas", isSpecial: false },
-            { id: 13, name: "Biscoitos Doces / Salgados", category: "Mercearia & Básicos", baseQtyPerPersonDay: 0.1, unit: "pacotes", isSpecial: false },
-            { id: 14, name: "Pão de Forma", category: "Mercearia & Básicos", baseQtyPerPersonDay: 0.05, unit: "pacotes", isSpecial: false },
+            // 🌾 Mercearia & Básicos
+            { id: 1, name: "Arroz", category: "Mercearia & Básicos", baseQtyPerPersonDay: 0.05, unit: "kg" },
+            { id: 2, name: "Feijão Preto / Carioca", category: "Mercearia & Básicos", baseQtyPerPersonDay: 0.025, unit: "kg" },
+            { id: 3, name: "Óleo de Soja / Girassol", category: "Mercearia & Básicos", baseQtyPerPersonDay: 0.025, unit: "garrafas (900ml)" },
+            { id: 4, name: "Azeite de Oliva Extra Virgem", category: "Mercearia & Básicos", baseQtyPerPersonDay: 0.012, unit: "garrafas (500ml)" },
+            { id: 5, name: "Sal Refinado / Sal Grosso", category: "Mercearia & Básicos", baseQtyPerPersonDay: 0.008, unit: "kg" },
+            { id: 6, name: "Açúcar Refinado / Cristal", category: "Mercearia & Básicos", baseQtyPerPersonDay: 0.02, unit: "kg" },
+            { id: 7, name: "Café em Pó", category: "Mercearia & Básicos", baseQtyPerPersonDay: 0.015, unit: "kg" },
+            { id: 8, name: "Macarrão (Espirale / Spaghetti)", category: "Mercearia & Básicos", baseQtyPerPersonDay: 0.035, unit: "kg" },
+            { id: 9, name: "Molho de Tomate", category: "Mercearia & Básicos", baseQtyPerPersonDay: 0.08, unit: "sachês" },
+            { id: 10, name: "Farofa Pronta", category: "Mercearia & Básicos", baseQtyPerPersonDay: 0.025, unit: "pacotes (500g)" },
+            { id: 11, name: "Farinha de Trigo", category: "Mercearia & Básicos", baseQtyPerPersonDay: 0.01, unit: "kg" },
+            { id: 12, name: "Milho / Ervilha em Lata", category: "Mercearia & Básicos", baseQtyPerPersonDay: 0.08, unit: "latas" },
+            { id: 13, name: "Atum / Sardinha em Lata", category: "Mercearia & Básicos", baseQtyPerPersonDay: 0.05, unit: "latas" },
+            { id: 14, name: "Biscoito Salgado (Cream Cracker)", category: "Mercearia & Básicos", baseQtyPerPersonDay: 0.05, unit: "pacotes" },
+            { id: 15, name: "Biscoito Doce / Recheado", category: "Mercearia & Básicos", baseQtyPerPersonDay: 0.05, unit: "pacotes" },
+            { id: 16, name: "Pão de Forma (Tradicional / Integral)", category: "Mercearia & Básicos", baseQtyPerPersonDay: 0.05, unit: "pacotes" },
+            { id: 17, name: "Torradas", category: "Mercearia & Básicos", baseQtyPerPersonDay: 0.02, unit: "pacotes" },
+            { id: 18, name: "Achocolatado em Pó", category: "Mercearia & Básicos", baseQtyPerPersonDay: 0.01, unit: "latas/pcts" },
+            { id: 19, name: "Adoçante Líquido", category: "Mercearia & Básicos", baseQtyPerPersonDay: 0.005, unit: "frascos" },
+            { id: 20, name: "Cereal Matinal / Granola", category: "Mercearia & Básicos", baseQtyPerPersonDay: 0.015, unit: "caixas" },
+            { id: 21, name: "Ketchup / Mostarda / Maionese", category: "Mercearia & Básicos", baseQtyPerPersonDay: 0.02, unit: "tubos" },
 
-            // Bebidas & Hidratação
-            { id: 15, name: "Água Mineral (Galão 5L)", category: "Bebidas & Hidratação", baseQtyPerPersonDay: 0.07, unit: "galões", isSpecial: false },
-            { id: 16, name: "Água Garrafa (500ml)", category: "Bebidas & Hidratação", baseQtyPerPersonDay: 0.2, unit: "garrafas", isSpecial: false },
-            { id: 17, name: "Refrigerantes (2L)", category: "Bebidas & Hidratação", baseQtyPerPersonDay: 0.12, unit: "garrafas", isSpecial: false },
-            { id: 18, name: "Sucos Concentrados/Caixa", category: "Bebidas & Hidratação", baseQtyPerPersonDay: 0.1, unit: "litros", isSpecial: false },
-            { id: 19, name: "Cerveja (Lata 350ml)", category: "Bebidas & Hidratação", baseQtyPerPersonDay: 1.2, unit: "latas", isSpecial: false },
-            { id: 20, name: "Gelo em Cubos (10kg)", category: "Bebidas & Hidratação", baseQtyPerPersonDay: 0.05, unit: "sacos", isSpecial: false },
+            // 🥤 Bebidas & Hidratação
+            { id: 22, name: "Água Mineral Sem Gás (Galão 5L)", category: "Bebidas & Hidratação", baseQtyPerPersonDay: 0.07, unit: "galões" },
+            { id: 23, name: "Água Garrafa (500ml para praia)", category: "Bebidas & Hidratação", baseQtyPerPersonDay: 0.2, unit: "garrafas" },
+            { id: 24, name: "Água com Gás", category: "Bebidas & Hidratação", baseQtyPerPersonDay: 0.05, unit: "garrafas" },
+            { id: 25, name: "Refrigerante Cola / Guaraná (2L)", category: "Bebidas & Hidratação", baseQtyPerPersonDay: 0.12, unit: "garrafas" },
+            { id: 26, name: "Refrigerante Zero / Guaraná Zero", category: "Bebidas & Hidratação", baseQtyPerPersonDay: 0.08, unit: "garrafas" },
+            { id: 27, name: "Sucos Concentrados / Caixinha", category: "Bebidas & Hidratação", baseQtyPerPersonDay: 0.1, unit: "litros" },
+            { id: 28, name: "Cerveja (Lata 350ml)", category: "Bebidas & Hidratação", baseQtyPerPersonDay: 1.2, unit: "latas" },
+            { id: 29, name: "Cerveja Pilsen / Pure Malt (Garrafa 600ml)", category: "Bebidas & Hidratação", baseQtyPerPersonDay: 0.4, unit: "garrafas" },
+            { id: 30, name: "Cachaça / Gin / Vodka", category: "Bebidas & Hidratação", baseQtyPerPersonDay: 0.02, unit: "garrafas" },
+            { id: 31, name: "Água Tônica", category: "Bebidas & Hidratação", baseQtyPerPersonDay: 0.05, unit: "latas" },
+            { id: 32, name: "Gelo em Cubos (Saco 10kg)", category: "Bebidas & Hidratação", baseQtyPerPersonDay: 0.05, unit: "sacos" },
+            { id: 33, name: "Isotônico / Energético", category: "Bebidas & Hidratação", baseQtyPerPersonDay: 0.05, unit: "garrafas" },
 
-            // Proteínas & Churrasco
-            { id: 21, name: "Carnes Dia a Dia (Frango/Carne Moída/Bife)", category: "Proteínas & Churrasco", baseQtyPerPersonDay: 0.11, unit: "kg", isSpecial: false },
-            { id: 22, name: "Linguiça / Salsicha", category: "Proteínas & Churrasco", baseQtyPerPersonDay: 0.035, unit: "kg", isSpecial: false },
-            { id: 23, name: "Ovos de Galinha", category: "Proteínas & Churrasco", baseQtyPerPersonDay: 0.8, unit: "unidades", isSpecial: false },
-            { id: 24, name: "Carnes Nobres (Picanha/Alcatra)", category: "Proteínas & Churrasco", baseQtyPerPersonDay: 0.07, unit: "kg", isChurrasco: true },
-            { id: 25, name: "Linguiça Toscana / Frango Churrasco", category: "Proteínas & Churrasco", baseQtyPerPersonDay: 0.04, unit: "kg", isChurrasco: true },
-            { id: 26, name: "Pão de Alho", category: "Proteínas & Churrasco", baseQtyPerPersonDay: 0.05, unit: "pacotes", isChurrasco: true },
-            { id: 27, name: "Queijo Coalho", category: "Proteínas & Churrasco", baseQtyPerPersonDay: 0.035, unit: "pacotes", isChurrasco: true },
-            { id: 28, name: "Carvão (Saco 5kg)", category: "Proteínas & Churrasco", baseQtyPerPersonDay: 0.03, unit: "sacos", isChurrasco: true },
+            // 🥩 Proteínas & Churrasco
+            { id: 34, name: "Carne Moída (Patinho/Acém)", category: "Proteínas & Churrasco", baseQtyPerPersonDay: 0.04, unit: "kg" },
+            { id: 35, name: "Peito / Coxa de Frango", category: "Proteínas & Churrasco", baseQtyPerPersonDay: 0.05, unit: "kg" },
+            { id: 36, name: "Bife de Alcatra / Maminha", category: "Proteínas & Churrasco", baseQtyPerPersonDay: 0.04, unit: "kg" },
+            { id: 37, name: "Linguiça Fina / Salsicha", category: "Proteínas & Churrasco", baseQtyPerPersonDay: 0.035, unit: "kg" },
+            { id: 38, name: "Ovos de Galinha", category: "Proteínas & Churrasco", baseQtyPerPersonDay: 0.8, unit: "unidades" },
+            { id: 39, name: "Picanha / Contrafilé (Churrasco)", category: "Proteínas & Churrasco", baseQtyPerPersonDay: 0.07, unit: "kg", isChurrasco: true },
+            { id: 40, name: "Linguiça Toscana (Churrasco)", category: "Proteínas & Churrasco", baseQtyPerPersonDay: 0.04, unit: "kg", isChurrasco: true },
+            { id: 41, name: "Asinha / Coxinha de Frango (Churrasco)", category: "Proteínas & Churrasco", baseQtyPerPersonDay: 0.04, unit: "kg", isChurrasco: true },
+            { id: 42, name: "Coração de Frango", category: "Proteínas & Churrasco", baseQtyPerPersonDay: 0.02, unit: "kg", isChurrasco: true },
+            { id: 43, name: "Pão de Alho", category: "Proteínas & Churrasco", baseQtyPerPersonDay: 0.05, unit: "pacotes", isChurrasco: true },
+            { id: 44, name: "Queijo Coalho (Espeto)", category: "Proteínas & Churrasco", baseQtyPerPersonDay: 0.035, unit: "pacotes", isChurrasco: true },
+            { id: 45, name: "Carvão (Saco 5kg)", category: "Proteínas & Churrasco", baseQtyPerPersonDay: 0.03, unit: "sacos", isChurrasco: true },
+            { id: 46, name: "Acendedor de Churrasqueira", category: "Proteínas & Churrasco", baseQtyPerPersonDay: 0.005, unit: "unidades", isChurrasco: true },
 
-            // Laticínios & Frios
-            { id: 29, name: "Leite Integral / Desnatado", category: "Laticínios & Frios", baseQtyPerPersonDay: 0.16, unit: "litros", isSpecial: false },
-            { id: 30, name: "Manteiga (500g)", category: "Laticínios & Frios", baseQtyPerPersonDay: 0.017, unit: "potes", isSpecial: false },
-            { id: 31, name: "Requeijão", category: "Laticínios & Frios", baseQtyPerPersonDay: 0.03, unit: "copos", isSpecial: false },
-            { id: 32, name: "Queijo Muçarela", category: "Laticínios & Frios", baseQtyPerPersonDay: 0.02, unit: "kg", isSpecial: false },
-            { id: 33, name: "Presunto / Peito de Peru", category: "Laticínios & Frios", baseQtyPerPersonDay: 0.017, unit: "kg", isSpecial: false },
+            // 🧀 Laticínios & Frios
+            { id: 47, name: "Leite Integral / Desnatado", category: "Laticínios & Frios", baseQtyPerPersonDay: 0.16, unit: "litros" },
+            { id: 48, name: "Manteiga com Sal (500g)", category: "Laticínios & Frios", baseQtyPerPersonDay: 0.017, unit: "potes" },
+            { id: 49, name: "Requeijão Cremoso", category: "Laticínios & Frios", baseQtyPerPersonDay: 0.03, unit: "copos" },
+            { id: 50, name: "Queijo Muçarela Fatiado", category: "Laticínios & Frios", baseQtyPerPersonDay: 0.02, unit: "kg" },
+            { id: 51, name: "Presunto Fatiado", category: "Laticínios & Frios", baseQtyPerPersonDay: 0.017, unit: "kg" },
+            { id: 52, name: "Peito de Peru / Blanquet", category: "Laticínios & Frios", baseQtyPerPersonDay: 0.01, unit: "kg" },
+            { id: 53, name: "Queijo Prato / Provolone em Cubos", category: "Laticínios & Frios", baseQtyPerPersonDay: 0.01, unit: "kg" },
+            { id: 54, name: "Creme de Leite", category: "Laticínios & Frios", baseQtyPerPersonDay: 0.02, unit: "caixas" },
+            { id: 55, name: "Leite Condensado", category: "Laticínios & Frios", baseQtyPerPersonDay: 0.02, unit: "caixas" },
+            { id: 56, name: "Cream Cheese / Ricota", category: "Laticínios & Frios", baseQtyPerPersonDay: 0.01, unit: "potes" },
+            { id: 57, name: "Iogurte Natural / Frutas", category: "Laticínios & Frios", baseQtyPerPersonDay: 0.05, unit: "garrafas/copos" },
 
-            // Hortifrúti
-            { id: 34, name: "Batata", category: "Hortifrúti", baseQtyPerPersonDay: 0.045, unit: "kg", isSpecial: false },
-            { id: 35, name: "Cebola", category: "Hortifrúti", baseQtyPerPersonDay: 0.025, unit: "kg", isSpecial: false },
-            { id: 36, name: "Alho", category: "Hortifrúti", baseQtyPerPersonDay: 0.004, unit: "kg", isSpecial: false },
-            { id: 37, name: "Tomate", category: "Hortifrúti", baseQtyPerPersonDay: 0.045, unit: "kg", isSpecial: false },
-            { id: 38, name: "Limão", category: "Hortifrúti", baseQtyPerPersonDay: 0.04, unit: "kg", isSpecial: false },
-            { id: 39, name: "Frutas Frescas (Melancia/Melão/Banana)", category: "Hortifrúti", baseQtyPerPersonDay: 0.15, unit: "kg", isSpecial: false },
+            // 🍎 Hortifrúti
+            { id: 58, name: "Batata Inglesa", category: "Hortifrúti", baseQtyPerPersonDay: 0.045, unit: "kg" },
+            { id: 59, name: "Cebola", category: "Hortifrúti", baseQtyPerPersonDay: 0.025, unit: "kg" },
+            { id: 60, name: "Alho", category: "Hortifrúti", baseQtyPerPersonDay: 0.004, unit: "kg" },
+            { id: 61, name: "Tomate", category: "Hortifrúti", baseQtyPerPersonDay: 0.045, unit: "kg" },
+            { id: 62, name: "Limão Taiti (Caipirinha e tempero)", category: "Hortifrúti", baseQtyPerPersonDay: 0.04, unit: "kg" },
+            { id: 63, name: "Melancia Inteira", category: "Hortifrúti", baseQtyPerPersonDay: 0.06, unit: "kg" },
+            { id: 64, name: "Melão Amarelo", category: "Hortifrúti", baseQtyPerPersonDay: 0.03, unit: "kg" },
+            { id: 65, name: "Banana Prata / Caturra", category: "Hortifrúti", baseQtyPerPersonDay: 0.05, unit: "kg" },
+            { id: 66, name: "Laranja para Suco", category: "Hortifrúti", baseQtyPerPersonDay: 0.05, unit: "kg" },
+            { id: 67, name: "Maçã / Pêra", category: "Hortifrúti", baseQtyPerPersonDay: 0.03, unit: "kg" },
+            { id: 68, name: "Alface / Rúcula / Salada Verde", category: "Hortifrúti", baseQtyPerPersonDay: 0.02, unit: "pé/pct" },
+            { id: 69, name: "Cheiro Verde (Salsa e Cebolinha)", category: "Hortifrúti", baseQtyPerPersonDay: 0.005, unit: "maços" },
+            { id: 70, name: "Cenoura / Beterraba", category: "Hortifrúti", baseQtyPerPersonDay: 0.02, unit: "kg" },
 
-            // Higiene Pessoal
-            { id: 40, name: "Papel Higiênico (Pct 12)", category: "Higiene Pessoal", baseQtyPerPersonDay: 0.06, unit: "pacotes", isSpecial: false },
-            { id: 41, name: "Sabonete em Barra / Líquido", category: "Higiene Pessoal", baseQtyPerPersonDay: 0.05, unit: "unidades", isSpecial: false },
-            { id: 42, name: "Creme Dental", category: "Higiene Pessoal", baseQtyPerPersonDay: 0.025, unit: "tubos", isSpecial: false },
+            // 🧹 Higiene & Limpeza
+            { id: 71, name: "Papel Higiênico (Folha Dupla Pct 12)", category: "Higiene & Limpeza", baseQtyPerPersonDay: 0.06, unit: "pacotes" },
+            { id: 72, name: "Sabonete em Barra / Líquido", category: "Higiene & Limpeza", baseQtyPerPersonDay: 0.05, unit: "unidades" },
+            { id: 73, name: "Creme Dental / Pasta de Dente", category: "Higiene & Limpeza", baseQtyPerPersonDay: 0.025, unit: "tubos" },
+            { id: 74, name: "Shampoo / Condicionador", category: "Higiene & Limpeza", baseQtyPerPersonDay: 0.015, unit: "frascos" },
+            { id: 75, name: "Protetor Solar / Pós Sol", category: "Higiene & Limpeza", baseQtyPerPersonDay: 0.01, unit: "frascos" },
+            { id: 76, name: "Repelente de Insetos", category: "Higiene & Limpeza", baseQtyPerPersonDay: 0.01, unit: "frascos" },
+            { id: 77, name: "Papel Toalha (Pct com 2)", category: "Higiene & Limpeza", baseQtyPerPersonDay: 0.035, unit: "pacotes" },
+            { id: 78, name: "Guardanapos de Papel", category: "Higiene & Limpeza", baseQtyPerPersonDay: 0.04, unit: "pacotes" },
+            { id: 79, name: "Papel Alumínio / Filme Plástico", category: "Higiene & Limpeza", baseQtyPerPersonDay: 0.017, unit: "rolos" },
+            { id: 80, name: "Sacos de Lixo (50L / 100L Reforçados)", category: "Higiene & Limpeza", baseQtyPerPersonDay: 0.02, unit: "pacotes" },
+            { id: 81, name: "Copos Descartáveis", category: "Higiene & Limpeza", baseQtyPerPersonDay: 0.02, unit: "pacotes (100un)" },
+            { id: 82, name: "Detergente de Louça", category: "Higiene & Limpeza", baseQtyPerPersonDay: 0.04, unit: "frascos" },
+            { id: 83, name: "Esponja de Louça", category: "Higiene & Limpeza", baseQtyPerPersonDay: 0.015, unit: "pacotes" },
+            { id: 84, name: "Sabão em Pó / Líquido para Roupas", category: "Higiene & Limpeza", baseQtyPerPersonDay: 0.02, unit: "kg/L" },
+            { id: 85, name: "Desinfetante / Limpador Multiuso", category: "Higiene & Limpeza", baseQtyPerPersonDay: 0.03, unit: "frascos" },
+            { id: 86, name: "Água Sanitária", category: "Higiene & Limpeza", baseQtyPerPersonDay: 0.02, unit: "litros" },
+            { id: 87, name: "Panos Multiuso (Tipo Perfex)", category: "Higiene & Limpeza", baseQtyPerPersonDay: 0.015, unit: "pacotes" },
+            { id: 88, name: "Insecticida Spray + Aparelho de Tomada", category: "Higiene & Limpeza", baseQtyPerPersonDay: 0.02, unit: "unidades" },
 
-            // Limpeza e Descartáveis
-            { id: 43, name: "Papel Toalha", category: "Limpeza e Descartáveis", baseQtyPerPersonDay: 0.035, unit: "pacotes", isSpecial: false },
-            { id: 44, name: "Guardanapos", category: "Limpeza e Descartáveis", baseQtyPerPersonDay: 0.04, unit: "pacotes", isSpecial: false },
-            { id: 45, name: "Papel Alumínio", category: "Limpeza e Descartáveis", baseQtyPerPersonDay: 0.017, unit: "rolos", isSpecial: false },
-            { id: 46, name: "Sacos de Lixo (50L/100L)", category: "Limpeza e Descartáveis", baseQtyPerPersonDay: 0.02, unit: "pacotes", isSpecial: false },
-            { id: 47, name: "Copos Descartáveis", category: "Limpeza e Descartáveis", baseQtyPerPersonDay: 0.02, unit: "pacotes (100un)", isSpecial: false },
-            { id: 48, name: "Detergente de Louça", category: "Limpeza e Descartáveis", baseQtyPerPersonDay: 0.04, unit: "frascos", isSpecial: false },
-            { id: 49, name: "Esponja de Louça", category: "Limpeza e Descartáveis", baseQtyPerPersonDay: 0.015, unit: "pacotes", isSpecial: false },
-            { id: 50, name: "Sabão em Pó / Líquido", category: "Limpeza e Descartáveis", baseQtyPerPersonDay: 0.02, unit: "kg/L", isSpecial: false },
-            { id: 51, name: "Desinfetante / Multiuso", category: "Limpeza e Descartáveis", baseQtyPerPersonDay: 0.03, unit: "frascos", isSpecial: false },
-            { id: 52, name: "Inseticida (Spray + Tomada)", category: "Limpeza e Descartáveis", baseQtyPerPersonDay: 0.02, unit: "unidades", isSpecial: false },
+            // 🎅 Ceia de Natal
+            { id: 89, name: "Chester / Peru (~4-5kg)", category: "Ceia de Natal", baseQtyPerPerson: 0.08, unit: "unidades", isNatal: true },
+            { id: 90, name: "Lombo Suíno com Abacaxi", category: "Ceia de Natal", baseQtyPerPerson: 0.2, unit: "kg", isNatal: true },
+            { id: 91, name: "Ingredientes Salpicão", category: "Ceia de Natal", baseQtyPerPerson: 0.15, unit: "kg", isNatal: true },
+            { id: 92, name: "Farofa de Natal (Banana/Castanha)", category: "Ceia de Natal", baseQtyPerPerson: 0.1, unit: "kg", isNatal: true },
+            { id: 93, name: "Pavê / Sobremesa Natalina", category: "Ceia de Natal", baseQtyPerPerson: 0.1, unit: "travessas", isNatal: true },
 
-            // Ceia de Natal
-            { id: 53, name: "Chester / Peru (~4-5kg)", category: "Ceia de Natal", baseQtyPerPerson: 0.08, unit: "unidades", isNatal: true },
-            { id: 54, name: "Lombo Suíno com Abacaxi", category: "Ceia de Natal", baseQtyPerPerson: 0.2, unit: "kg", isNatal: true },
-            { id: 55, name: "Ingredientes Salpicão", category: "Ceia de Natal", baseQtyPerPerson: 0.15, unit: "kg", isNatal: true },
-            { id: 56, name: "Farofa de Natal (Banana/Castanha)", category: "Ceia de Natal", baseQtyPerPerson: 0.1, unit: "kg", isNatal: true },
-            { id: 57, name: "Pavê / Sobremesa Natalina", category: "Ceia de Natal", baseQtyPerPerson: 0.1, unit: "travessas", isNatal: true },
-
-            // Ceia de Réveillon
-            { id: 58, name: "Bacalhau para Bacalhoada", category: "Ceia de Réveillon", baseQtyPerPerson: 0.22, unit: "kg", isReveillon: true },
-            { id: 59, name: "Tender Glaceado", category: "Ceia de Réveillon", baseQtyPerPerson: 0.15, unit: "kg", isReveillon: true },
-            { id: 60, name: "Lentilha para Arroz da Sorte", category: "Ceia de Réveillon", baseQtyPerPerson: 0.04, unit: "kg", isReveillon: true },
-            { id: 61, name: "Camarão Médio (Apetrecho/Entrada)", category: "Ceia de Réveillon", baseQtyPerPerson: 0.15, unit: "kg", isReveillon: true },
-            { id: 62, name: "Espumante / Champagne", category: "Ceia de Réveillon", baseQtyPerPerson: 0.3, unit: "garrafas", isReveillon: true }
+            // 🎆 Ceia de Réveillon
+            { id: 94, name: "Bacalhau para Bacalhoada", category: "Ceia de Réveillon", baseQtyPerPerson: 0.22, unit: "kg", isReveillon: true },
+            { id: 95, name: "Tender Glaceado", category: "Ceia de Réveillon", baseQtyPerPerson: 0.15, unit: "kg", isReveillon: true },
+            { id: 96, name: "Lentilha para Arroz da Sorte", category: "Ceia de Réveillon", baseQtyPerPerson: 0.04, unit: "kg", isReveillon: true },
+            { id: 97, name: "Camarão Médio (Entrada/Alho e Óleo)", category: "Ceia de Réveillon", baseQtyPerPerson: 0.15, unit: "kg", isReveillon: true },
+            { id: 98, name: "Espumante / Champagne", category: "Ceia de Réveillon", baseQtyPerPerson: 0.3, unit: "garrafas", isReveillon: true }
         ];
 
-        // Helper Function: Get Icon / Emoji based on Item Name
+        // Helper Function: Icones por Nome / Categoria
         function getItemIcon(itemName) {
             const n = itemName.toLowerCase();
 
             if (n.includes('arroz')) return '🌾';
             if (n.includes('feijão') || n.includes('feijao')) return '🫘';
             if (n.includes('óleo') || n.includes('oleo') || n.includes('azeite')) return '🫗';
-            if (n.includes('sal')) return '🧂';
-            if (n.includes('açúcar') || n.includes('acucar')) return '🍬';
+            if (n.includes('sal') && !n.includes('salsa') && !n.includes('salsicha')) return '🧂';
+            if (n.includes('açúcar') || n.includes('acucar') || n.includes('adoçante')) return '🍬';
             if (n.includes('café') || n.includes('cafe')) return '☕';
-            if (n.includes('macarrão') || n.includes('macarrao')) return '🍝';
+            if (n.includes('macarrão') || n.includes('macarrao') || n.includes('spaghetti')) return '🍝';
             if (n.includes('tomate')) return '🍅';
             if (n.includes('milho') || n.includes('ervilha')) return '🌽';
-            if (n.includes('atum') || n.includes('sardinha') || n.includes('peixe')) return '🐟';
-            if (n.includes('biscoito') || n.includes('bolacha')) return '🍪';
+            if (n.includes('atum') || n.includes('sardinha') || n.includes('peixe') || n.includes('bacalhau')) return '🐟';
+            if (n.includes('biscoito') || n.includes('bolacha') || n.includes('torrada')) return '🍪';
             if (n.includes('pão') || n.includes('pao')) return '🍞';
             if (n.includes('água') || n.includes('agua')) return '💧';
             if (n.includes('refrigerante') || n.includes('coca') || n.includes('guaraná') || n.includes('guarana')) return '🥤';
             if (n.includes('suco')) return '🧃';
             if (n.includes('cerveja') || n.includes('chopp')) return '🍺';
             if (n.includes('gelo')) return '🧊';
-            if (n.includes('carne') || n.includes('bife') || n.includes('picanha') || n.includes('alcatra')) return '🥩';
-            if (n.includes('frango') || n.includes('chester') || n.includes('peru')) return '🍗';
+            if (n.includes('carne') || n.includes('bife') || n.includes('picanha') || n.includes('alcatra') || n.includes('contrafilé') || n.includes('maminha')) return '🥩';
+            if (n.includes('frango') || n.includes('chester') || n.includes('peru') || n.includes('asinha') || n.includes('coração')) return '🍗';
             if (n.includes('linguiça') || n.includes('linguica') || n.includes('salsicha')) return '🌭';
             if (n.includes('ovo')) return '🥚';
             if (n.includes('carvão') || n.includes('carvao')) return '🪵';
-            if (n.includes('leite')) return '🥛';
+            if (n.includes('leite') && !n.includes('leite condensado')) return '🥛';
             if (n.includes('manteiga')) return '🧈';
-            if (n.includes('queijo') || n.includes('requeijão') || n.includes('requeijao')) return '🧀';
-            if (n.includes('presunto') || n.includes('lombo') || n.includes('tender')) return '🥓';
+            if (n.includes('queijo') || n.includes('requeijão') || n.includes('requeijao') || n.includes('cream cheese')) return '🧀';
+            if (n.includes('presunto') || n.includes('lombo') || n.includes('tender') || n.includes('bacon')) return '🥓';
             if (n.includes('batata')) return '🥔';
             if (n.includes('cebola')) return '🧅';
             if (n.includes('alho')) return '🧄';
             if (n.includes('limão') || n.includes('limao')) return '🍋';
-            if (n.includes('fruta') || n.includes('banana') || n.includes('melancia') || n.includes('melão') || n.includes('melao') || n.includes('abacaxi')) return '🧺';
+            if (n.includes('fruta') || n.includes('banana') || n.includes('melancia') || n.includes('melão') || n.includes('melao') || n.includes('abacaxi') || n.includes('maçã') || n.includes('laranja')) return '🍎';
             if (n.includes('papel higiênico') || n.includes('papel higienico')) return '🧻';
             if (n.includes('sabonete') || n.includes('shampoo') || n.includes('xampu')) return '🧼';
             if (n.includes('creme dental') || n.includes('pasta')) return '🪥';
-            if (n.includes('guardanapo') || n.includes('toalha')) return '🧻';
+            if (n.includes('guardanapo') || n.includes('papel toalha')) return '🧻';
             if (n.includes('lixo')) return '🗑️';
-            if (n.includes('copo')) return '🥛';
-            if (n.includes('detergente') || n.includes('desinfetante') || n.includes('sabão') || n.includes('sabao') || n.includes('limpeza')) return '🧴';
+            if (n.includes('copo')) return '🥤';
+            if (n.includes('detergente') || n.includes('desinfetante') || n.includes('sabão') || n.includes('sabao') || n.includes('limpeza') || n.includes('multiuso')) return '🧴';
             if (n.includes('esponja')) return '🧽';
-            if (n.includes('inseticida')) return '🦟';
+            if (n.includes('insecticida') || n.includes('repelente')) return '🦟';
             if (n.includes('camarão') || n.includes('camarao')) return '🦐';
-            if (n.includes('espumante') || n.includes('champagne') || n.includes('vinho')) return '🍾';
-            if (n.includes('bacalhau')) return '🐟';
-            if (n.includes('lentilha')) return '🥣';
+            if (n.includes('espumante') || n.includes('champagne') || n.includes('vinho') || n.includes('gin') || n.includes('vodka') || n.includes('cachaça')) return '🍾';
 
             return '🛒';
         }
 
-        // State Management
+        // States
         let shoppingList = [];
         let shoppingHistory = [];
         let activeCategory = 'all';
         let searchQuery = '';
-        let currentSort = { column: 'name', direction: 'asc' }; // 'asc' ou 'desc'
+        let currentSort = { column: 'name', direction: 'asc' };
 
-        // DOM Elements
+        // Elements
         const numPeopleInput = document.getElementById('numPeople');
         const startDateInput = document.getElementById('startDate');
         const endDateInput = document.getElementById('endDate');
@@ -488,7 +514,7 @@
         const historyModalContent = document.getElementById('historyModalContent');
         const clearHistoryBtn = document.getElementById('clearHistoryBtn');
 
-        // Initialize App
+        // Initializer
         document.addEventListener('DOMContentLoaded', () => {
             initDefaultDates();
             loadState();
@@ -499,20 +525,16 @@
             updateStats();
         });
 
-        // Set default dates (18 Dec to 05 Jan = 18 days)
         function initDefaultDates() {
             const currentYear = new Date().getFullYear();
             startDateInput.value = `${currentYear}-12-18`;
             endDateInput.value = `${currentYear + 1}-01-05`;
         }
 
-        // Calculate total days from date inputs
         function getCalculatedDays() {
             const start = new Date(startDateInput.value);
             const end = new Date(endDateInput.value);
-            if (isNaN(start) || isNaN(end) || end <= start) {
-                return 1;
-            }
+            if (isNaN(start) || isNaN(end) || end <= start) return 1;
             const diffTime = Math.abs(end - start);
             return Math.ceil(diffTime / (1000 * 60 * 60 * 24));
         }
@@ -528,39 +550,26 @@
             updateDaysBadge();
         }
 
-        // Automatic Classification Engine based on Product Name Keywords
         function autoClassifyCategory(itemName) {
             const name = itemName.toLowerCase();
-
-            // 1. Bebidas & Hidratação
-            const bebidasKw = ['água', 'agua', 'refrigerante', 'suco', 'cerveja', 'gelo', 'vinho', 'gin', 'vodka', 'rum', 'energético', 'energetico', 'café', 'cafe', 'chá', 'cha', 'guaraná', 'guarana', 'coca', 'pepsi', 'heineken', 'chopp', 'tônica', 'tonica', 'whisky', 'drink'];
+            const bebidasKw = ['água', 'agua', 'refrigerante', 'suco', 'cerveja', 'gelo', 'vinho', 'gin', 'vodka', 'rum', 'energético', 'energetico', 'café', 'cafe', 'chá', 'cha', 'guaraná', 'guarana', 'coca', 'heineken', 'chopp', 'tônica', 'tonica', 'whisky', 'cachaça'];
             if (bebidasKw.some(kw => name.includes(kw))) return "Bebidas & Hidratação";
 
-            // 2. Proteínas & Churrasco
-            const carnesKw = ['carne', 'picanha', 'alcatra', 'frango', 'linguiça', 'linguica', 'salsicha', 'ovo', 'peixe', 'bacalhau', 'camarão', 'camarao', 'tender', 'chester', 'peru', 'bacon', 'hambúrguer', 'hamburguer', 'costela', 'cupim', 'picanha', 'maminha', 'linguiça', 'bife', 'file', 'filé', 'salmão', 'salmao'];
+            const carnesKw = ['carne', 'picanha', 'alcatra', 'frango', 'linguiça', 'linguica', 'salsicha', 'ovo', 'peixe', 'bacalhau', 'camarão', 'camarao', 'tender', 'chester', 'peru', 'bacon', 'hambúrguer', 'hamburguer', 'costela', 'cupim', 'bife', 'filé', 'salmão'];
             if (carnesKw.some(kw => name.includes(kw))) return "Proteínas & Churrasco";
 
-            // 3. Laticínios & Frios
-            const laticiniosKw = ['leite', 'queijo', 'requeijão', 'requeijao', 'manteiga', 'presunto', 'peito de peru', 'iogurte', 'creme de leite', 'leite condensado', 'nata', 'mussarela', 'mozarela', 'provolone', 'gorgonzola', 'ricota'];
+            const laticiniosKw = ['leite', 'queijo', 'requeijão', 'requeijao', 'manteiga', 'presunto', 'peito de peru', 'iogurte', 'creme de leite', 'leite condensado', 'nata', 'mussarela', 'ricota', 'cream cheese'];
             if (laticiniosKw.some(kw => name.includes(kw))) return "Laticínios & Frios";
 
-            // 4. Hortifrúti
-            const hortifrutiKw = ['batata', 'cebola', 'alho', 'tomate', 'limão', 'limao', 'maçã', 'maca', 'banana', 'melancia', 'melão', 'melao', 'laranja', 'alface', 'verdura', 'fruta', 'tempero', 'cheiro verde', 'cenoura', 'abacaxi', 'uva', 'morango', 'maracujá', 'maracuja', 'pimentão', 'pimentao'];
+            const hortifrutiKw = ['batata', 'cebola', 'alho', 'tomate', 'limão', 'limao', 'maçã', 'maca', 'banana', 'melancia', 'melão', 'melao', 'laranja', 'alface', 'verdura', 'fruta', 'tempero', 'cheiro verde', 'cenoura', 'abacaxi', 'morango'];
             if (hortifrutiKw.some(kw => name.includes(kw))) return "Hortifrúti";
 
-            // 5. Higiene Pessoal
-            const higieneKw = ['papel higiênico', 'papel higienico', 'sabonete', 'xampu', 'shampoo', 'condicionador', 'pasta de dente', 'creme dental', 'escova', 'fio dental', 'desodorante', 'protetor solar', 'repelente'];
-            if (higieneKw.some(kw => name.includes(kw))) return "Higiene Pessoal";
+            const higieneKw = ['papel higiênico', 'papel higienico', 'sabonete', 'xampu', 'shampoo', 'condicionador', 'pasta de dente', 'creme dental', 'escova', 'fio dental', 'desodorante', 'protetor solar', 'repelente', 'detergente', 'esponja', 'sabão', 'sabao', 'amaciante', 'desinfetante', 'veja', 'água sanitária', 'agua sanitaria', 'lixo', 'saco de lixo', 'papel toalha', 'guardanapo', 'alumínio', 'aluminio', 'copo descartável'];
+            if (higieneKw.some(kw => name.includes(kw))) return "Higiene & Limpeza";
 
-            // 6. Limpeza e Descartáveis
-            const limpezaKw = ['detergente', 'esponja', 'sabão', 'sabao', 'amaciante', 'desinfetante', 'veja', 'água sanitária', 'agua sanitaria', 'lixo', 'saco de lixo', 'papel toalha', 'guardanapo', 'alumínio', 'aluminio', 'filme', 'copo descartável', 'copo descartavel', 'prato descartável', 'prato descartavel', 'talher descartável', 'pano', 'perfex'];
-            if (limpezaKw.some(kw => name.includes(kw))) return "Limpeza e Descartáveis";
-
-            // Fallback default category
             return "Mercearia & Básicos";
         }
 
-        // Load State from LocalStorage
         function loadState() {
             const savedList = localStorage.getItem('beach_shopping_list');
             const savedParams = localStorage.getItem('beach_shopping_params');
@@ -577,9 +586,7 @@
                 toggleDiaADiaInput.checked = params.diaADia !== undefined ? params.diaADia : true;
             }
 
-            if (savedHistory) {
-                shoppingHistory = JSON.parse(savedHistory);
-            }
+            if (savedHistory) shoppingHistory = JSON.parse(savedHistory);
 
             if (savedList) {
                 shoppingList = JSON.parse(savedList);
@@ -588,7 +595,6 @@
             }
         }
 
-        // Save State to LocalStorage
         function saveState() {
             localStorage.setItem('beach_shopping_list', JSON.stringify(shoppingList));
             localStorage.setItem('beach_shopping_history', JSON.stringify(shoppingHistory));
@@ -605,10 +611,9 @@
             updateStats();
         }
 
-        // Helper to check if item was purchased in the last history record
         function getLastPurchaseInfo(itemName) {
             if (!shoppingHistory || shoppingHistory.length === 0) return null;
-            const latestHistory = shoppingHistory[0]; // Histórico mais recente
+            const latestHistory = shoppingHistory[0];
             const normName = itemName.toLowerCase().trim();
             const foundItem = latestHistory.items.find(i => i.name.toLowerCase().trim() === normName && i.completed);
             
@@ -621,7 +626,6 @@
             return null;
         }
 
-        // Generate or Recalculate Recommended Quantities
         function generateCalculatedList() {
             const people = Math.max(1, parseInt(numPeopleInput.value) || 13);
             const days = getCalculatedDays();
@@ -668,13 +672,11 @@
             renderTable();
         }
 
-        // Event Listener for Recalculate Button
         recalculateBtn.addEventListener('click', () => {
             generateCalculatedList();
-            showToast('Quantidades recalculadas com sucesso!');
+            showToast('Quantidades recalculadas!');
         });
 
-        // Render Category Filter Buttons
         function renderCategoryFilters() {
             const categories = ['all', ...new Set(baseItems.map(i => i.category))];
             categoryFilterContainer.innerHTML = '';
@@ -682,7 +684,17 @@
             categories.forEach(cat => {
                 const btn = document.createElement('button');
                 btn.className = `cat-filter-btn text-xs font-semibold px-3 py-1.5 rounded-full whitespace-nowrap shadow-sm transition ${activeCategory === cat ? 'bg-ocean-700 text-white' : 'bg-slate-200 text-slate-700 hover:bg-slate-300'}`;
-                btn.innerText = cat === 'all' ? 'Todas' : cat;
+                
+                let label = cat;
+                if (cat === 'all') label = 'Todas as Sessões';
+                else if (cat === 'Mercearia & Básicos') label = '🌾 Mercearia';
+                else if (cat === 'Bebidas & Hidratação') label = '🥤 Bebidas';
+                else if (cat === 'Proteínas & Churrasco') label = '🥩 Proteínas/Churrasco';
+                else if (cat === 'Laticínios & Frios') label = '🧀 Laticínios';
+                else if (cat === 'Hortifrúti') label = '🍎 Hortifrúti';
+                else if (cat === 'Higiene & Limpeza') label = '🧹 Higiene & Limpeza';
+
+                btn.innerText = label;
                 btn.onclick = () => {
                     activeCategory = cat;
                     document.querySelectorAll('.cat-filter-btn').forEach(b => {
@@ -697,13 +709,11 @@
             });
         }
 
-        // Search Listener
         searchInput.addEventListener('input', (e) => {
             searchQuery = e.target.value.toLowerCase().trim();
             renderTable();
         });
 
-        // Toggle Sort Direction for Headers
         window.toggleSort = function(column) {
             if (currentSort.column === column) {
                 currentSort.direction = currentSort.direction === 'asc' ? 'desc' : 'asc';
@@ -720,27 +730,18 @@
             const iconCategory = document.getElementById('sort-icon-category');
 
             if (iconName) {
-                if (currentSort.column === 'name') {
-                    iconName.innerHTML = currentSort.direction === 'asc' 
-                        ? '<i class="fa-solid fa-sort-up text-ocean-700 text-sm"></i>' 
-                        : '<i class="fa-solid fa-sort-down text-ocean-700 text-sm"></i>';
-                } else {
-                    iconName.innerHTML = '<i class="fa-solid fa-arrows-up-down opacity-40"></i>';
-                }
+                iconName.innerHTML = currentSort.column === 'name' 
+                    ? (currentSort.direction === 'asc' ? '<i class="fa-solid fa-sort-up text-ocean-700 text-sm"></i>' : '<i class="fa-solid fa-sort-down text-ocean-700 text-sm"></i>')
+                    : '<i class="fa-solid fa-arrows-up-down opacity-40"></i>';
             }
 
             if (iconCategory) {
-                if (currentSort.column === 'category') {
-                    iconCategory.innerHTML = currentSort.direction === 'asc' 
-                        ? '<i class="fa-solid fa-sort-up text-ocean-700 text-sm"></i>' 
-                        : '<i class="fa-solid fa-sort-down text-ocean-700 text-sm"></i>';
-                } else {
-                    iconCategory.innerHTML = '<i class="fa-solid fa-arrows-up-down opacity-40"></i>';
-                }
+                iconCategory.innerHTML = currentSort.column === 'category' 
+                    ? (currentSort.direction === 'asc' ? '<i class="fa-solid fa-sort-up text-ocean-700 text-sm"></i>' : '<i class="fa-solid fa-sort-down text-ocean-700 text-sm"></i>')
+                    : '<i class="fa-solid fa-arrows-up-down opacity-40"></i>';
             }
         }
 
-        // Render Main Shopping Table
         function renderTable() {
             shoppingTableBody.innerHTML = '';
 
@@ -750,7 +751,6 @@
                 return matchesCategory && matchesSearch;
             });
 
-            // Apply Sorting Algorithm (A-Z ou Z-A)
             filtered.sort((a, b) => {
                 let valA = (a[currentSort.column] || '').toString().toLowerCase();
                 let valB = (b[currentSort.column] || '').toString().toLowerCase();
@@ -765,7 +765,7 @@
                     <tr>
                         <td colspan="6" class="text-center py-8 text-slate-400">
                             <i class="fa-solid fa-basket-shopping text-3xl mb-2 block"></i>
-                            Nenhum item encontrado nesta categoria ou busca.
+                            Nenhum item encontrado nesta sessão ou busca.
                         </td>
                     </tr>
                 `;
@@ -829,14 +829,13 @@
                 shoppingTableBody.appendChild(tr);
             });
         }
-        // History Feature Logic
+
         function setupHistoryListeners() {
             saveHistoryBtn.addEventListener('click', saveCurrentListToHistory);
             openHistoryModalBtn.addEventListener('click', openHistoryModal);
             closeHistoryModalBtn.addEventListener('click', closeHistoryModal);
             clearHistoryBtn.addEventListener('click', clearAllHistory);
             
-            // Close modal on click outside
             historyModal.addEventListener('click', (e) => {
                 if (e.target === historyModal) closeHistoryModal();
             });
@@ -870,10 +869,10 @@
                 }))
             };
 
-            shoppingHistory.unshift(historyEntry); // Adiciona o mais recente no topo
+            shoppingHistory.unshift(historyEntry);
             saveState();
             renderTable();
-            showToast('Viagem e lista salva no histórico!');
+            showToast('Lista salva no histórico!');
         }
 
         function openHistoryModal() {
@@ -937,7 +936,6 @@
             }
         }
 
-        // Toggle item completed status
         window.toggleItemComplete = function(id) {
             const item = shoppingList.find(i => i.id === id);
             if (item) {
@@ -947,20 +945,17 @@
             }
         };
 
-        // Update Item Name Manually
         window.updateItemName = function(id, value) {
             const item = shoppingList.find(i => i.id === id);
             if (item && value.trim() !== '') {
                 item.name = value.trim();
-                // Re-auto-classify if edited
                 item.category = autoClassifyCategory(item.name);
                 saveState();
                 renderTable();
-                showToast('Nome do item atualizado!');
+                showToast('Item atualizado!');
             }
         };
 
-        // Update Recommended Qty Manually
         window.updateItemRecQty = function(id, value) {
             const item = shoppingList.find(i => i.id === id);
             if (item) {
@@ -969,7 +964,6 @@
             }
         };
 
-        // Update Real Purchased Qty
         window.updateItemRealQty = function(id, value) {
             const item = shoppingList.find(i => i.id === id);
             if (item) {
@@ -982,7 +976,6 @@
             }
         };
 
-        // Delete Item
         window.deleteItem = function(id) {
             shoppingList = shoppingList.filter(i => i.id !== id);
             saveState();
@@ -990,7 +983,6 @@
             showToast('Item removido!');
         };
 
-        // Add Custom Item Form Handler (Automatic Classification)
         addItemForm.addEventListener('submit', (e) => {
             e.preventDefault();
             const name = document.getElementById('newItemName').value.trim();
@@ -998,7 +990,6 @@
 
             if (!name || !recQty) return;
 
-            // Auto-detect category from item name
             const category = autoClassifyCategory(name);
 
             const newItem = {
@@ -1017,7 +1008,6 @@
             showToast(`Adicionado em "${category}"!`);
         });
 
-        // Update Stats Counters & Progress
         function updateStats() {
             const total = shoppingList.length;
             const completed = shoppingList.filter(i => i.completed).length;
@@ -1029,7 +1019,6 @@
             document.getElementById('progressBar').style.width = `${pct}%`;
         }
 
-        // Export to WhatsApp Formatted Text
         exportWhatsappBtn.addEventListener('click', () => {
             if (shoppingList.length === 0) {
                 showToast('A lista está vazia!');
@@ -1037,7 +1026,7 @@
             }
 
             const days = getCalculatedDays();
-            let text = `🏖️ *LISTA DE COMPRAS - CASA DE PRAIA* 🏖️\n`;
+            let text = `🏖️ *LISTA DE COMPRAS* 🏖️\n`;
             text += `👥 Pessoas: ${numPeopleInput.value} | 📅 Dias: ${days} (${startDateInput.value} até ${endDateInput.value})\n\n`;
 
             const categories = [...new Set(shoppingList.map(i => i.category))];
@@ -1062,12 +1051,11 @@
             document.execCommand('copy');
             document.body.removeChild(tempTextArea);
 
-            showToast('Lista formatada copiada para a área de transferência!');
+            showToast('Lista copiada para a área de transferência!');
         });
 
-        // Reset to Default Base Items
         resetDefaultsBtn.addEventListener('click', () => {
-            if (confirm('Tem certeza que deseja resetar toda a lista para os valores padrões? Suas edições manuais serão perdidas.')) {
+            if (confirm('Deseja resetar toda a lista para o padrão? Suas alterações não salvas serão perdidas.')) {
                 localStorage.removeItem('beach_shopping_list');
                 localStorage.removeItem('beach_shopping_params');
                 numPeopleInput.value = 13;
@@ -1083,7 +1071,6 @@
             }
         });
 
-        // Toast Notification Helper
         function showToast(message) {
             const toast = document.getElementById('toast');
             const toastMessage = document.getElementById('toastMessage');
